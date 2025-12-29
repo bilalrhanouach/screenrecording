@@ -1,0 +1,147 @@
+
+Running Gradle task 'assembleRelease'...                        
+flutter : warning: 
+[options] source 
+value 8 is obsolete 
+and will be removed 
+in a future release
+At line:1 char:1
++ flutter build apk 
+2>&1 | Out-File 
+build_error.log 
+-Encoding ascii
++ ~~~~~~~~~~~~~~~~~~~
+~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (warning   
+ : [optio... futu    
+re release:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+warning: [options] 
+target value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] 
+To suppress warnings 
+about obsolete 
+options, use 
+-Xlint:-options.
+Note: C:\Users\HP\App
+Data\Local\Pub\Cache\
+hosted\pub.dev\flutte
+r_overlay_window-0.5.
+0\android\src\main\ja
+va\flutter\overlay\wi
+ndow\flutter_overlay_
+window\OverlayService
+.java uses or 
+overrides a 
+deprecated API.
+Note: Recompile with 
+-Xlint:deprecation 
+for details.
+Note: Some input 
+files use unchecked 
+or unsafe operations.
+Note: Recompile with 
+-Xlint:unchecked for 
+details.
+3 warnings
+warning: [options] 
+source value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] 
+target value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] 
+To suppress warnings 
+about obsolete 
+options, use 
+-Xlint:-options.
+3 warnings
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 3448 bytes (99.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+
+FAILURE: Build 
+failed with an 
+exception.
+
+* What went wrong:
+Execution failed for 
+task ':shared_prefere
+nces_android:compileR
+eleaseJavaWithJavac'.
+> Could not resolve 
+all files for 
+configuration ':share
+d_preferences_android
+:androidJdkImage'.
+   > Failed to 
+transform core-for-sy
+stem-modules.jar to 
+match attributes {art
+ifactType=_internal_a
+ndroid_jdk_image, org
+.gradle.libraryelemen
+ts=jar, org.gradle.us
+age=java-runtime}.
+      > Execution 
+failed for 
+JdkImageTransform: C:
+\Users\HP\AppData\Loc
+al\Android\sdk\platfo
+rms\android-34\core-f
+or-system-modules.jar
+.
+         > Error 
+while executing 
+process C:\Program Fi
+les\Android\Android S
+tudio\jbr\bin\jlink.e
+xe with arguments 
+{--module-path C:\Use
+rs\HP\.gradle\caches\
+transforms-3\3da6fd6d
+9f9d06b627a8a32b9470b
+9f4\transformed\outpu
+t\temp\jmod 
+--add-modules 
+java.base --output C:
+\Users\HP\.gradle\cac
+hes\transforms-3\3da6
+fd6d9f9d06b627a8a32b9
+470b9f4\transformed\o
+utput\jdkImage 
+--disable-plugin 
+system-modules}
+
+* Try:
+> Run with 
+--stacktrace option 
+to get the stack 
+trace.
+> Run with --info or 
+--debug option to 
+get more log output.
+> Run with --scan to 
+get full insights.
+> Get more help at ht
+tps://help.gradle.org
+.
+
+BUILD FAILED in 53s
+Running Gradle task 'assembleRelease'...                           54.0s
+Gradle task 
+assembleRelease 
+failed with exit 
+code 1

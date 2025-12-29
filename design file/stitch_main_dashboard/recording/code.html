@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Video Gallery &amp; Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec5b",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+              "surface-dark": "#1a2e22", 
+              "surface-light": "#ffffff",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+            boxShadow: {
+                'neon': '0 0 10px rgba(19, 236, 91, 0.3)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-28">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-20 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 transition-colors duration-300">
+<h2 class="text-2xl font-bold leading-tight tracking-tight flex-1">My Recordings</h2>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-gray-200 dark:bg-surface-dark text-slate-700 dark:text-white hover:bg-gray-300 dark:hover:bg-[#28392e] transition-colors">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</button>
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-gray-200 dark:bg-surface-dark text-slate-700 dark:text-white hover:bg-gray-300 dark:hover:bg-[#28392e] transition-colors">
+<span class="material-symbols-outlined text-[24px]">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Filter Chips -->
+<div class="sticky top-[72px] z-10 w-full overflow-x-auto no-scrollbar bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-4 pb-4 pt-2">
+<div class="flex gap-3 min-w-max">
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-slate-900 dark:bg-white px-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-white dark:text-black">grid_view</span>
+<p class="text-white dark:text-black text-sm font-semibold">All</p>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-slate-500 dark:text-gray-400">calendar_month</span>
+<p class="text-slate-700 dark:text-gray-200 text-sm font-medium">Date</p>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-slate-500 dark:text-gray-400">hard_drive</span>
+<p class="text-slate-700 dark:text-gray-200 text-sm font-medium">Size</p>
+</button>
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-slate-500 dark:text-gray-400">schedule</span>
+<p class="text-slate-700 dark:text-gray-200 text-sm font-medium">Duration</p>
+</button>
+</div>
+</div>
+<!-- Video Grid -->
+<main class="flex-1 px-4 pt-2">
+<div class="grid grid-cols-2 gap-4 pb-4">
+<!-- Item 1 -->
+<div class="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gray-800 shadow-md transition-all active:scale-95 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Video thumbnail showing a game interface with neon graphics" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxS1x96pvMT35N0c-Z722Vrb2u9xsvy0kiA0Lf7i7zIEurh1OWdT9D10ufbLaniGonBH_1goMedDDHzesh1d33jaQ0plFwTaGg8SkD0K4GmJVKHUb-FSQ1-CKE3mlosf-P8YTuu62pUxGzqYLbn7EF8JjqhKEDACLWzNll6cEcUopjek645-G6aCpdrF0k1xn0Zm9WDYfL1b4RJFA9BXpp3KfOPW0J4Rw3u1QGl7wxCc9mZ5_eS4Cd_keOdD73KGftfRTP_b0Dq6I");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<!-- Top Overlay (Selection Checkbox - hidden by default, shown for demo) -->
+<div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="h-6 w-6 rounded-full border-2 border-white bg-black/20 backdrop-blur-sm"></div>
+</div>
+<!-- Bottom Overlays -->
+<div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+<p class="truncate text-sm font-semibold text-white drop-shadow-md">Gameplay_Final.mp4</p>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center rounded-md bg-black/40 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-md">
+<span class="material-symbols-outlined mr-1 text-[12px] text-primary">sd_storage</span>
+                                128 MB
+                            </span>
+<span class="inline-flex items-center rounded-md bg-primary px-2 py-0.5 text-xs font-bold text-black shadow-neon">
+                                04:20
+                            </span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gray-800 shadow-md transition-all active:scale-95 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Abstract digital data stream pattern thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJcRTVA1yYMdAR4QvQDwpb43-eI7NL3LchY0kXumknzdDNm7sETNuzANtWeRHRRWs7iqi_4cArbRiqYKRaCk8j--MyX3Wpi0B_9PLKkEBBnv2K0LXWIXhkQ1nAFJHypkCgPwhzF_uiIu6yQcsu0xdfrCd--s4ULL9ww81q0-ZdZjTx5ietM839Cbf0Eex-y8DkiBCzmdr2ErVwSfljnBFdPoZirKyQ4GUtrGN2oAueHPa3NRt3FVSCODEPvRi4UsMg0zuGHPw29oA");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+<p class="truncate text-sm font-semibold text-white drop-shadow-md">Bug_Report_v2.mp4</p>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center rounded-md bg-black/40 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-md">
+                                14 MB
+                            </span>
+<span class="inline-flex items-center rounded-md bg-white/20 px-2 py-0.5 text-xs font-bold text-white backdrop-blur-md">
+                                00:15
+                            </span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gray-800 shadow-md transition-all active:scale-95 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Retro computer setup in a dark room" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBrxHUp-A52zafisiHA_B-0RFMSTB9t39ZGRw1vQ74oH_7GuA7d9iBlxH_J9E-ouT0E6OQbtbXuEvgvRKss_3CwjRu4SdFKyWw7WYxTvpgpm3-wCLx9HErNJRmf5Cbx8DsYx_DYqeY15J1g-Y6o6kbkksmVbGlAdnOL-M5_NYWocn-pB-2xwDHC21fV_O6eLDe3kaGASs8_EOOMP4h9KegMNZ6IiLf_0pfhrKiN-_oOk-F_5R4FPnidNW3L6pEEogphSxCDgLXj_V0");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+<p class="truncate text-sm font-semibold text-white drop-shadow-md">Tutorial_Part1.mp4</p>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center rounded-md bg-black/40 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-md">
+                                450 MB
+                            </span>
+<span class="inline-flex items-center rounded-md bg-white/20 px-2 py-0.5 text-xs font-bold text-white backdrop-blur-md">
+                                12:00
+                            </span>
+</div>
+</div>
+</div>
+<!-- Item 4 (Selected State Simulation) -->
+<div class="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gray-800 ring-2 ring-primary shadow-neon transition-all active:scale-95 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Mobile app interface design showing dashboard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4Ejl_Ky2oAiPXxaeQoMrreR5RtDa1b_VzNrXBon92pWjV6JvSw-m1umx98KZx0PSEtQRbxWdiCFxk_kfhUL19lpQNrsqrDts0bkju7DAXKNK_Q-pHCI5vHB4uKRa-qiORUBhAjAYTsY1ZK8iPLbI_u1rwrAGdo5g0vrOowut1qHDQMKPFGgenY7nAKiJyYxf8SN-SOehOZaZwRX26UKiBL63mkUHoPOD_9f1Fbg59ouCbYwW--bsHEcYE5RA1Ki3AjqyouXS0Lec");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<!-- Selected Icon Overlay -->
+<div class="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-[1px]">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-black shadow-lg">
+<span class="material-symbols-outlined text-[32px]">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+<p class="truncate text-sm font-semibold text-white drop-shadow-md">App_Walkthrough.mp4</p>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center rounded-md bg-black/40 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-md">
+                                85 MB
+                            </span>
+<span class="inline-flex items-center rounded-md bg-white/20 px-2 py-0.5 text-xs font-bold text-white backdrop-blur-md">
+                                02:45
+                            </span>
+</div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gray-800 shadow-md transition-all active:scale-95 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Close up of coding on a screen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADPn6eFNV6Spt9lro67SxTQswYtM4o3yug_sk-JKadCjVdYh2RjETYi5iQgtf4zJsdNhqmS2fI6KVZ9EM-dBtTxb7_hnIllmyLs63Q7h43mBfge8p3xUbD60Pw0hdfjeQPXobR7IEj1IR9OWAxoYXMx35l2f0KdhGkxJRtQLVoReaj729wIAeRI6MjseKSN7woE1O4SrQKSy7npYjEFC522BgJie6Gy5d9NrAKtfoeVfM9hjSuQgThe65V4GBlgG5XvJ1vE9hbjkk");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+<p class="truncate text-sm font-semibold text-white drop-shadow-md">Code_Review_Session.mp4</p>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center rounded-md bg-black/40 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-md">
+                                62 MB
+                            </span>
+<span class="inline-flex items-center rounded-md bg-white/20 px-2 py-0.5 text-xs font-bold text-white backdrop-blur-md">
+                                03:10
+                            </span>
+</div>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gray-800 shadow-md transition-all active:scale-95 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Futuristic neon city landscape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKrrmWmJxfjv013mgNFx7f-72_FEYrDmW6x-xYUJPZIUTfV5yRps0ss20CVrNfcABkV75l6E2nSAml8RThMIueEb77C3w6Z9LJFLow8sHKUun8kAp7pleNpXV2fftJiHeqnEV0V0yoCYzYjsDiWClbbU5Yr-N6sgrDRz37k15GS6mLMpKCLIk6iT7A5Ba47b_WUu-8To_Kx-hFx5Z15Iw1NOLZlWRMxHi54XeW8TMazoYPvEIt4gFF7p0-V-yagtd0hE9tssK-6tk");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+<p class="truncate text-sm font-semibold text-white drop-shadow-md">Speed_Run_High.mp4</p>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center rounded-md bg-black/40 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-md">
+                                210 MB
+                            </span>
+<span class="inline-flex items-center rounded-md bg-white/20 px-2 py-0.5 text-xs font-bold text-white backdrop-blur-md">
+                                08:33
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- End of list spacer -->
+<div class="flex flex-col items-center justify-center py-8 opacity-40">
+<span class="material-symbols-outlined text-4xl mb-2">video_library</span>
+<p class="text-sm">End of recordings</p>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6 z-30">
+<button class="group flex h-14 w-14 items-center justify-center rounded-full bg-primary text-black shadow-[0_4px_20px_rgba(19,236,91,0.5)] transition-all hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-[28px] group-hover:animate-pulse">videocam</span>
+</button>
+</div>
+<!-- Management Bottom Sheet (Visible for context) -->
+<!-- This represents the menu that slides up when a video is long-pressed or the options button is tapped -->
+<div class="fixed bottom-0 left-0 z-40 w-full rounded-t-[2rem] bg-surface-light dark:bg-surface-dark shadow-[0_-8px_30px_rgba(0,0,0,0.5)] border-t border-gray-200 dark:border-gray-800 transform transition-transform duration-300">
+<!-- Handle -->
+<div class="flex w-full flex-col items-center pt-3 pb-2">
+<div class="h-1.5 w-12 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<div class="px-6 pb-8 pt-2">
+<!-- Selected Item Context -->
+<div class="mb-6 flex items-start gap-4 border-b border-gray-100 dark:border-gray-700/50 pb-4">
+<div class="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-gray-700">
+<div class="h-full w-full bg-cover bg-center" data-alt="Small thumbnail of selected video" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAucFuza19RotqN66F9xVgE81xYR8nZ1OlEORBYUL97kzVkKJNOiNR_-JaCc7_o16Tzp7DPPLFRXWN35tqZ5uEe6LZrorPAgs3XAQLlI7s_LFdC4xEi0yL-FjklVt92-0VOiIt2ZgAOTfAnP2k-SW6ptvMdsmovsFZGJ4ImhIhut8kyjbSJcMpsPhwrF4mExNn15kQD6-lHVMUbpNIsnx5XZqlHvpk8SVb1Yl_jL8bpp_zlU4thZpfjIluzBLx-C1s8LgoIQOCVSn4");'></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="truncate text-base font-bold text-slate-900 dark:text-white">App_Walkthrough.mp4</h3>
+<p class="text-xs text-slate-500 dark:text-gray-400">Feb 24, 2024 • 02:45 • 85 MB</p>
+</div>
+</div>
+<!-- Actions Grid -->
+<div class="grid grid-cols-4 gap-2">
+<button class="flex flex-col items-center gap-2 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 active:scale-95 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">ios_share</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-300">Share</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 active:scale-95 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">content_cut</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-300">Trim</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 active:scale-95 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">edit</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-300">Rename</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 active:scale-95 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-300">Delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

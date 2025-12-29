@@ -1,0 +1,7 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pause Icon - Two vertical bars, filled, white -->
+  <!-- Left bar -->
+  <rect x="18" y="16" width="10" height="32" rx="2" fill="currentColor"/>
+  <!-- Right bar (6px spacing between bars) -->
+  <rect x="36" y="16" width="10" height="32" rx="2" fill="currentColor"/>
+</svg>

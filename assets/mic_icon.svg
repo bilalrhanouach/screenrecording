@@ -1,0 +1,20 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Microphone Icon - Stroke-based, 2px stroke, rounded -->
+  <!-- Body of microphone -->
+  <rect x="24" y="12" width="16" height="26" rx="8" 
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Sound waves / pickup area lines -->
+  <line x1="28" y1="20" x2="36" y2="20" 
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <line x1="28" y1="26" x2="36" y2="26" 
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stand arc -->
+  <path d="M18 32 C18 42 24 48 32 48 C40 48 46 42 46 32" 
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Stand pole -->
+  <line x1="32" y1="48" x2="32" y2="54" 
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stand base -->
+  <line x1="24" y1="54" x2="40" y2="54" 
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>

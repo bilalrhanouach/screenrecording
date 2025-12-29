@@ -1,0 +1,121 @@
+
+Running Gradle task 'assembleRelease'...                        
+flutter : warning: 
+[options] source 
+value 8 is obsolete 
+and will be removed 
+in a future release
+At line:1 char:1
++ flutter build apk 
+> build_error.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (warning   
+ : [optio... futu    
+re release:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+warning: [options] 
+target value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] 
+To suppress warnings 
+about obsolete 
+options, use 
+-Xlint:-options.
+Note: C:\Users\HP\App
+Data\Local\Pub\Cache\
+hosted\pub.dev\flutte
+r_overlay_window-0.5.
+0\android\src\main\ja
+va\flutter\overlay\wi
+ndow\flutter_overlay_
+window\OverlayService
+.java uses or 
+overrides a 
+deprecated API.
+Note: Recompile with 
+-Xlint:deprecation 
+for details.
+Note: Some input 
+files use unchecked 
+or unsafe operations.
+Note: Recompile with 
+-Xlint:unchecked for 
+details.
+3 warnings
+warning: [options] 
+source value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] 
+target value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] 
+To suppress warnings 
+about obsolete 
+options, use 
+-Xlint:-options.
+3 warnings
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 3036 bytes (99.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+e: file:///C:/Users/H
+P/Downloads/screenrec
+ord/android/app/src/m
+ain/kotlin/com/exampl
+e/screenrecord/MainAc
+tivity.kt:45:25 
+Unresolved 
+reference: 
+openVideoFile
+
+FAILURE: Build 
+failed with an 
+exception.
+
+* What went wrong:
+Execution failed for 
+task ':app:compileRel
+easeKotlin'.
+> A failure occurred 
+while executing org.j
+etbrains.kotlin.compi
+lerRunner.GradleCompi
+lerRunnerWithWorkers$
+GradleKotlinCompilerW
+orkAction
+   > Compilation 
+error. See log for 
+more details
+
+* Try:
+> Run with 
+--stacktrace option 
+to get the stack 
+trace.
+> Run with --info or 
+--debug option to 
+get more log output.
+> Run with --scan to 
+get full insights.
+> Get more help at ht
+tps://help.gradle.org
+.
+
+BUILD FAILED in 39s
+Running Gradle task 'assembleRelease'...                           40.7s
+Gradle task 
+assembleRelease 
+failed with exit 
+code 1
